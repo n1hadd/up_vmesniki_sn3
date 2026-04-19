@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.ScrollPane?>
+<StackPane fx:id="responsiveRoot" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<!--           fx:controller="com.example.sn3_nihadajdaroski.PaymentController">-->
+
+    <!-- ========== WIDE ========== -->
+    <GridPane fx:id="gridWide" hgap="16" vgap="16" visible="true" managed="true" maxWidth="Infinity" maxHeight="Infinity">
+        <padding>
+            <Insets top="16" right="16" bottom="16" left="16"/>
+        </padding>
+
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="65"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="35"/>
+        </columnConstraints>
+
+        <rowConstraints>
+            <RowConstraints vgrow="ALWAYS"/>
+        </rowConstraints>
+
+        <!-- Levo: podatki kartice -->
+        <VBox styleClass="card" spacing="12" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Plačilo s kartico" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="10" maxWidth="Infinity">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="70"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="30"/>
+                </columnConstraints>
+
+                <Label text="Številka kartice" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="tfCardNumber" promptText="1234 5678 9012 3456"
+                           GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1"/>
+
+                <Label text="Ime na kartici" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="tfCardHolder" promptText="IME PRIIMEK"
+                           GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+
+                <Label text="Veljavnost (MM/YY)" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label text="CVC" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <TextField fx:id="tfExpiry" promptText="MM/YY" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextField fx:id="tfCvc" promptText="123" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="Naslov za račun (opcijsko)" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="10" maxWidth="Infinity">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+
+                <TextField fx:id="tfAddress" promptText="Ulica in hišna št." GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="tfCity" promptText="Mesto" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="tfZip" promptText="Poštna št." GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cbCountry" promptText="Država" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+            </GridPane>
+
+            <CheckBox fx:id="cbSaveCard" text="Shrani kartico za naslednjič (opcijsko)"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10">
+                <Button fx:id="btnBack" text="Nazaj"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnPay" text="PLAČAJ" styleClass="primary"/>
+            </HBox>
+
+            <Label fx:id="lblPaymentStatus" text="" wrapText="true"/>
+        </VBox>
+
+        <!-- Desno: povzetek -->
+        <VBox styleClass="card" spacing="10" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Povzetek" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="lblSummaryDestination" text="Destinacija: -"/>
+            <Label fx:id="lblSummaryDates" text="Datum: -"/>
+            <Label fx:id="lblSummaryGuests" text="Osebe: -"/>
+            <Separator/>
+            <Label fx:id="lblSummaryPrice" text="Skupaj: 0,00 €" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <Label text="S klikom 'PLAČAJ' potrdiš nakup." wrapText="true"/>
+        </VBox>
+    </GridPane>
+
+    <!-- ========== NARROW (scroll) ========== -->
+    <ScrollPane fx:id="scrollNarrow" fitToWidth="true" visible="false" managed="false" hbarPolicy="NEVER">
+        <content>
+            <VBox spacing="16" maxWidth="Infinity">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                <!-- form card -->
+                <VBox styleClass="card" spacing="12" fillWidth="true">
+                    <Label text="Plačilo s kartico" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <!-- enaki fieldi kot zgoraj (lahko kopiraš) -->
+                    <!-- ... -->
+                    <HBox spacing="10">
+                        <Button text="Nazaj"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="PLAČAJ" styleClass="primary"/>
+                    </HBox>
+                </VBox>
+
+                <!-- summary card -->
+                <VBox styleClass="card" spacing="10">
+                    <Label text="Povzetek" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label text="Destinacija: -"/>
+                    <Label text="Datum: -"/>
+                    <Label text="Osebe: -"/>
+                    <Separator/>
+                    <Label text="Skupaj: 0,00 €" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</StackPane>

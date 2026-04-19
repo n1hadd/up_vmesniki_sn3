@@ -1,0 +1,232 @@
+/* =========================
+   Theme variables
+   ========================= */
+.root {
+    -fx-accent: #2f6fed;
+
+    /* ultra subtle clickable surfaces (še bolj rahlo) */
+    -click-bg: rgba(47, 111, 237, 0.035);
+    -click-bg-hover: rgba(47, 111, 237, 0.060);
+    -click-bg-pressed: rgba(47, 111, 237, 0.090);
+
+    /* subtle borders */
+    -click-border: rgba(20, 35, 60, 0.12);
+    -click-border-hover: rgba(20, 35, 60, 0.20);
+
+    -click-text: #1d2a3a;
+
+    -click-radius: 10;
+    -click-pad-y: 10; /* višji gumbi */
+    -click-pad-x: 14;
+
+    /* focus */
+    -focus-glow: rgba(47, 111, 237, 0.28);
+}
+
+/* =========================
+   Cards
+   ========================= */
+.card {
+    -fx-background-color: rgba(255, 255, 255, 0.78);
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+    -fx-border-width: 1;
+
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 12, 0.15, 0, 3);
+    -fx-padding: 16;
+}
+
+/* =========================
+   Topbar / MenuBar
+   ========================= */
+
+/* Če uporabljaš styleClass="topbar" na parentu, je to ok.
+   Če je nimaš, lahko odstraniš .topbar prefiks ali ga dodaš v FXML. */
+.topbar .menu-bar {
+    -fx-padding: 0;
+    -fx-pref-height: 30px;
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+    -fx-background-color: transparent;
+}
+
+.topbar .menu-bar .menu-button:first-child {
+    -fx-padding: 0 10 0 17;
+}
+
+.topbar .menu-bar .menu-button {
+    -fx-padding: 0 10 0 10;
+    -fx-pref-height: 30px;
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+    -fx-font-size: 12.5px;
+    -fx-cursor: hand;
+}
+
+.menu-bar {
+    -fx-background-color: transparent;
+}
+
+.menu-bar .label {
+    -fx-text-fill: -click-text;
+}
+
+/* hover/showing na vrhu (File/Edit/Help) */
+.menu-bar .menu:hover,
+.menu-bar .menu:showing {
+    -fx-background-color: -click-bg-hover;
+    -fx-background-radius: 8;
+}
+
+/* dropdown */
+.context-menu {
+    -fx-background-color: white;
+    -fx-border-color: rgba(0,0,0,0.10);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.menu-item:focused {
+    -fx-background-color: -click-bg-hover;
+}
+
+/* =========================
+   Buttons / ToggleButtons
+   ========================= */
+.button,
+.toggle-button {
+    -fx-background-color: -click-bg;
+    -fx-text-fill: -click-text;
+
+    -fx-background-radius: -click-radius;
+    -fx-border-radius: -click-radius;
+    -fx-border-color: -click-border;
+    -fx-border-width: 1;
+
+    -fx-padding: -click-pad-y -click-pad-x;
+    -fx-min-height: 40px;     /* popravi “prenizek” gumb */
+    -fx-font-size: 13px;
+
+    -fx-cursor: hand;
+}
+
+.button:hover,
+.toggle-button:hover {
+    -fx-background-color: -click-bg-hover;
+    -fx-border-color: -click-border-hover;
+}
+
+.button:pressed,
+.toggle-button:pressed {
+    -fx-background-color: -click-bg-pressed;
+}
+
+/* Toggle selected */
+.toggle-button:selected {
+    -fx-background-color: rgba(47, 111, 237, 0.16);
+    -fx-border-color: rgba(47, 111, 237, 0.45);
+}
+
+/* Default button (Enter) malo bolj poudari, ampak še vedno rahlo */
+.button:default {
+    -fx-background-color: rgba(47, 111, 237, 0.10);
+    -fx-border-color: rgba(47, 111, 237, 0.45);
+}
+
+/* Disabled */
+.button:disabled,
+.toggle-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+/* Focus ring */
+.button:focused,
+.toggle-button:focused,
+.combo-box-base:focused,
+.date-picker:focused,
+.spinner:focused,
+.text-field:focused {
+    -fx-effect: dropshadow(gaussian, -focus-glow, 10, 0.25, 0, 0);
+}
+
+/* =========================
+   Clickable inputs (ComboBox / DatePicker / Spinner)
+   ========================= */
+.combo-box-base,
+.date-picker,
+.spinner {
+    -fx-background-radius: -click-radius;
+    -fx-border-radius: -click-radius;
+    -fx-border-color: -click-border;
+    -fx-border-width: 1;
+}
+
+.combo-box-base:hover,
+.date-picker:hover,
+.spinner:hover {
+    -fx-border-color: -click-border-hover;
+}
+
+/* Arrow button area */
+.combo-box-base > .arrow-button,
+.date-picker > .arrow-button,
+.spinner > .increment-arrow-button,
+.spinner > .decrement-arrow-button {
+    -fx-background-color: -click-bg;
+    -fx-cursor: hand;
+}
+
+.combo-box-base > .arrow-button:hover,
+.date-picker > .arrow-button:hover,
+.spinner > .increment-arrow-button:hover,
+.spinner > .decrement-arrow-button:hover {
+    -fx-background-color: -click-bg-hover;
+}
+
+/* =========================
+   Text inputs (subtilno, da niso “gumbi”)
+   ========================= */
+.text-field {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(20, 35, 60, 0.16);
+    -fx-border-width: 1;
+}
+
+/* =========================
+   Your custom: nastanitev buttons
+   ========================= */
+.nastanitev-btn {
+    /* uporabi isti sistem kot ostali toggle gumbi, samo malo drugačen radius */
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-min-height: 90px;   /* ker imaš prefHeight=90 v FXML */
+    -fx-padding: 10 10;
+}
+
+.nastanitev-btn:hover {
+    -fx-background-color: -click-bg-hover;
+    -fx-border-color: -click-border-hover;
+}
+
+.nastanitev-btn:selected {
+    -fx-background-color: rgba(47, 111, 237, 0.16);
+    -fx-border-color: rgba(47, 111, 237, 0.45);
+}
+
+.button.primary {
+    -fx-background-color: rgba(47, 111, 237, 0.22);
+    -fx-border-color: rgba(47, 111, 237, 0.55);
+    -fx-text-fill: #0f1a2b;
+    -fx-font-weight: bold;
+}
+
+.button.primary:hover {
+    -fx-background-color: rgba(47, 111, 237, 0.30);
+}
+
+.button.primary:pressed {
+    -fx-background-color: rgba(47, 111, 237, 0.36);
+}
