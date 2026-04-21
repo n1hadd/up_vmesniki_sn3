@@ -107,13 +107,13 @@
                             </columnConstraints>
 
                             <Label text="Destinacija:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                            <ComboBox maxWidth="Infinity" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+                            <ComboBox fx:id="cbDestination" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1" />
 
                             <Label text="Od:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                             <Label text="Do:" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                            <DatePicker maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                            <DatePicker maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            <DatePicker fx:id="dpFrom" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <DatePicker fx:id="dpTo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                             <rowConstraints>
                                 <RowConstraints />
                                 <RowConstraints />
@@ -126,7 +126,7 @@
 
                         <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Posebne Zahteve" />
 
-                        <TilePane hgap="10" maxWidth="Infinity" prefColumns="4" vgap="10">
+                        <TilePane fx:id="tpRequirementsWide" hgap="10" maxWidth="Infinity" prefColumns="4" vgap="10">
                             <children>
                                 <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Klima">
                                     <graphic>
@@ -191,7 +191,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Wifi">
+                                <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Topla voda">
                                     <graphic>
                                         <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
                                             <image>
@@ -205,7 +205,7 @@
 
                         <Region VBox.vgrow="ALWAYS" />
 
-                        <TextField maxWidth="Infinity" promptText="Posebne zahteve..." />
+                        <TextField fx:id="tfSpecialRequests" maxWidth="Infinity" promptText="Posebne zahteve..." />
                   <padding>
                      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                   </padding>
@@ -219,7 +219,7 @@
 
                         <TilePane hgap="10" maxWidth="Infinity" prefColumns="3" vgap="10">
                             <children>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Soba">
+                                <ToggleButton fx:id="tbAccRoom" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Soba">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -228,7 +228,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Apartma">
+                                <ToggleButton fx:id="tbAccApartment" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Apartma">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -237,7 +237,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Mobilna hiška">
+                                <ToggleButton fx:id="tbAccMobile" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Mobilna hiška">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -246,7 +246,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Hiša">
+                                <ToggleButton fx:id="tbAccHouse" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Hiša">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -255,7 +255,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Glamping šotor">
+                                <ToggleButton fx:id="tbAccGlamping" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Šotor">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -283,15 +283,15 @@
 
                             <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
                                 <Label text="Odrasli" />
-                                <Spinner maxWidth="Infinity" />
+                                <Spinner fx:id="spAdults" maxWidth="Infinity" />
                             </VBox>
                             <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
                                 <Label text="Mladostniki (&lt;18)" />
-                                <Spinner maxWidth="Infinity" />
+                                <Spinner fx:id="spTeens" maxWidth="Infinity" />
                             </VBox>
                             <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
                                 <Label text="Otroci (&lt;7)" />
-                                <Spinner maxWidth="Infinity" />
+                                <Spinner fx:id="spKids" maxWidth="Infinity" />
                             </VBox>
 
                             <rowConstraints>
@@ -308,7 +308,7 @@
 
                         <TilePane hgap="10" maxWidth="Infinity" prefColumns="2" vgap="10">
                             <children>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Letalo">
+                                <ToggleButton fx:id="tbTrPlane" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Letalo">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -317,7 +317,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Train">
+                                <ToggleButton fx:id="tbTrTrain" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Train">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -326,7 +326,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Avtobus">
+                                <ToggleButton fx:id="tbTrBus" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Avtobus">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -335,7 +335,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Kolo">
+                                <ToggleButton fx:id="tbTrBike" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Kolo">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -344,7 +344,7 @@
                                         </ImageView>
                                     </graphic>
                                 </ToggleButton>
-                                <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Lasten prevoz">
+                                <ToggleButton fx:id="tbTrCar" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Oseb. prevoz">
                                     <graphic>
                                         <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
                                             <image>
@@ -370,16 +370,16 @@
                                 <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
                             </columnConstraints>
 
-                            <TextField maxWidth="Infinity" promptText="Ime" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                            <TextField maxWidth="Infinity" promptText="Ulica" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                            <TextField maxWidth="Infinity" promptText="Mesto" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <TextField fx:id="tfCustName" maxWidth="Infinity" promptText="Ime" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="tfCustStreet" maxWidth="Infinity" promptText="Ulica" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <TextField fx:id="tfCustCity" maxWidth="Infinity" promptText="Mesto" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
-                            <TextField maxWidth="Infinity" promptText="Priimek" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                            <TextField maxWidth="Infinity" promptText="Hišna št." GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                            <TextField maxWidth="Infinity" promptText="Poštna št." GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                            <TextField fx:id="tfCustSurname" maxWidth="Infinity" promptText="Priimek" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="tfCustHouseNo" maxWidth="Infinity" promptText="Hišna št." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <TextField fx:id="tfCustZip" maxWidth="Infinity" promptText="Poštna št." GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
-                            <ComboBox maxWidth="Infinity" promptText="Država" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                            <DatePicker maxWidth="Infinity" promptText="Datum rojstva [mm/dd/yyyy]" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+                            <ComboBox fx:id="cbCustCountry" maxWidth="Infinity" promptText="Država" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <DatePicker fx:id="dpCustBirth" maxWidth="Infinity" promptText="Datum rojstva [mm/dd/yyyy]" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2" />
 
                             <rowConstraints>
                                 <RowConstraints />
@@ -395,358 +395,359 @@
 
                         <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Podatki o Potnikih (Vsi)" />
 
-                        <ListView maxHeight="Infinity" maxWidth="Infinity" VBox.vgrow="ALWAYS" />
+                        <ListView fx:id="lvPassengers" maxHeight="Infinity" maxWidth="Infinity" VBox.vgrow="ALWAYS" />
 
-                        <Button maxWidth="Infinity" text="Dodaj dodatno osebo" />
+                        <Button fx:id="btnAddPassenger" maxWidth="Infinity" text="Dodaj dodatno osebo" />
                     </VBox>
 
                     <!-- (2,1) Akcije -->
                     <VBox alignment="TOP_CENTER" maxWidth="Infinity" spacing="12" styleClass="card" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
                         <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
 
-                        <Button maxWidth="Infinity" prefHeight="50.0" style="-fx-font-weight: bold;" text="POTRDI REZERVACIJO">
+                        <Button fx:id="btnConfirm" maxWidth="Infinity" prefHeight="50.0" style="-fx-font-weight: bold;" text="POTRDI REZERVACIJO">
                      <font>
                         <Font name="System Bold" size="15.0" />
                      </font></Button>
                         <Label maxWidth="Infinity" text="Podatki o plačilu bodo zahtevani v naslednjem koraku." wrapText="true" />
 
-                        <Button maxWidth="Infinity" prefHeight="40.0" text="Poenostavi podatke" />
-                        <Button maxWidth="Infinity" prefHeight="40.0" text="Počisti obrazec" />
+                        <Button fx:id="btnClear" maxWidth="Infinity" prefHeight="40.0" text="Ponastavi podatke" />
+                        <Button fx:id="btnExit" maxWidth="Infinity" prefHeight="40.0" text="Izhod" />
                     </VBox>
 
                 </children>
             </GridPane>
 
             <!-- ===================== NARROW LAYOUT (scroll only here) ===================== -->
-            <ScrollPane fx:id="scrollNarrow" fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" managed="false" pannable="true" vbarPolicy="AS_NEEDED" visible="false">
+                <ScrollPane fx:id="scrollNarrow" fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" managed="false" pannable="true" vbarPolicy="AS_NEEDED" visible="false">
 
-                <content>
-                    <VBox fx:id="listNarrow" maxWidth="Infinity" spacing="16" VBox.vgrow="ALWAYS">
-                        <padding>
-                            <Insets bottom="16" left="16" right="16" top="16" />
-                        </padding>
+                    <content>
+                        <VBox fx:id="listNarrow" maxWidth="Infinity" spacing="16" VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets bottom="16" left="16" right="16" top="16" />
+                            </padding>
 
-                        <!-- Destinacija + Zahteve -->
-                        <VBox maxWidth="Infinity" spacing="12" styleClass="card">
-                            <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
+                            <!-- Destinacija + Zahteve -->
+                            <VBox maxWidth="Infinity" spacing="12" styleClass="card">
+                                <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
 
-                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Destinacija in Datum" />
+                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Destinacija in Datum" />
 
-                            <GridPane hgap="10" maxWidth="Infinity" vgap="10">
-                                <columnConstraints>
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
-                                </columnConstraints>
+                                <GridPane hgap="10" maxWidth="Infinity" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                                    </columnConstraints>
 
-                                <Label text="Destinacija:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                <ComboBox maxWidth="Infinity" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+                                    <Label text="Destinacija:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cbDestinationN" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1" />
 
-                                <Label text="Od:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                <Label text="Do:" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Od:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <Label text="Do:" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                                <DatePicker maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                <DatePicker maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <DatePicker fx:id="dpFromN" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <DatePicker fx:id="dpToN" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-                                <rowConstraints>
-                                    <RowConstraints />
-                                    <RowConstraints />
-                                    <RowConstraints />
-                                    <RowConstraints />
-                                </rowConstraints>
-                            </GridPane>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                </GridPane>
 
-                            <Separator />
+                                <Separator />
 
-                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Posebne Zahteve" />
+                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Posebne Zahteve" />
 
-                            <TilePane hgap="10" maxWidth="Infinity" prefColumns="2" vgap="10">
-                                <children>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Klima">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/ac.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Wifi">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/wi-fi.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Parkirišče">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/parking.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Hladilnik">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/fridge.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Elektrika">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/plugin.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="1" prefHeight="30.0" prefWidth="90.0" text="Posteljnina">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/bed.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Brisače">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/towel.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Wifi">
-                                        <graphic>
-                                            <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/global-warming.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                </children>
-                            </TilePane>
+                                <TilePane fx:id="tpRequirementsNarrow" hgap="10" maxWidth="Infinity" prefColumns="2" vgap="10">
+                                    <children>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Klima">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/ac.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Wifi">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/wi-fi.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Parkirišče">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/parking.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Hladilnik">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/fridge.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Elektrika">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/plugin.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="1" prefHeight="30.0" prefWidth="90.0" text="Posteljnina">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/bed.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Brisače">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/towel.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                        <ToggleButton contentDisplay="left" graphicTextGap="8" prefHeight="30.0" prefWidth="90.0" text="Topla voda">
+                                            <graphic>
+                                                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/global-warming.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                    </children>
+                                </TilePane>
 
-                            <TextField maxWidth="Infinity" promptText="Posebne zahteve..." />
+                                <TextField fx:id="tfSpecialRequestsN" maxWidth="Infinity" promptText="Posebne zahteve..." />
+                            </VBox>
+
+                            <!-- Nastanitev -->
+                            <VBox maxWidth="Infinity" spacing="12" styleClass="card">
+                                <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
+
+                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Nastanitev" />
+
+                                <TilePane hgap="10" maxWidth="Infinity" prefColumns="2" vgap="10">
+                                    <children>
+                                        <ToggleButton fx:id="tbAccRoomN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Soba">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/room.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbAccApartmentN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Apartma">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/apartment.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbAccMobileN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Mobilna hiška">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/mobile-home.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbAccHouseN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Hiša">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/home.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbAccGlampingN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Glamping šotor">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/camping.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                    </children>
+                                </TilePane>
+
+                                <Separator />
+
+                                <Label style="-fx-font-weight: bold;" text="Število oseb (primer)" />
+
+                                <GridPane hgap="10" maxWidth="Infinity" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                    </columnConstraints>
+
+                                    <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                        <Label text="Odrasli" />
+                                        <Spinner fx:id="spAdultsN" maxWidth="Infinity" />
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                        <Label text="Mladostniki (&lt;18)" />
+                                        <Spinner fx:id="spTeensN" maxWidth="Infinity" />
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                        <Label text="Otroci (&lt;7)" />
+                                        <Spinner fx:id="spKidsN" maxWidth="Infinity" />
+                                    </VBox>
+
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                </GridPane>
+                            </VBox>
+
+                            <!-- Prevoz -->
+                            <VBox maxWidth="Infinity" spacing="12" styleClass="card">
+                                <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
+
+                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Prevoz" />
+                                <TilePane hgap="10" maxWidth="Infinity" prefColumns="2" vgap="10">
+                                    <children>
+                                        <ToggleButton fx:id="tbTrPlaneN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Letalo">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/airplane-mode.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbTrTrainN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Train">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/train.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbTrBusN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Avtobus">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/bus.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbTrBikeN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Kolo">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/bike.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+
+                                        <ToggleButton fx:id="tbTrCarN" contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Lasten prevoz">
+                                            <graphic>
+                                                <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/car.png" />
+                                                    </image>
+                                                </ImageView>
+                                            </graphic>
+                                        </ToggleButton>
+                                    </children>
+                                </TilePane>
+                            </VBox>
+
+                            <!-- Naročnik -->
+                            <VBox maxWidth="Infinity" spacing="12" styleClass="card">
+                                <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
+
+                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Podatki o Naročniku" />
+                                <GridPane hgap="10" maxWidth="Infinity" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                    </columnConstraints>
+
+                                    <TextField fx:id="tfCustNameN" maxWidth="Infinity" promptText="Ime" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="tfCustSurnameN" maxWidth="Infinity" promptText="Priimek" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <TextField fx:id="tfCustCityN" maxWidth="Infinity" promptText="Mesto" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                                    <TextField fx:id="tfCustZipN" maxWidth="Infinity" promptText="Poštna št." GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="tfCustStreetN" maxWidth="Infinity" promptText="Ulica" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="tfCustHouseNoN" maxWidth="Infinity" promptText="Hišna št." GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                                    <ComboBox fx:id="cbCustCountryN" maxWidth="Infinity" promptText="Država" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <DatePicker fx:id="dpCustBirthN" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                </GridPane>
+                            </VBox>
+
+                            <!-- Potniki -->
+                            <VBox maxWidth="Infinity" spacing="12" styleClass="card">
+                                <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
+
+                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Podatki o Potnikih (Vsi)" />
+                                <ListView fx:id="lvPassengersN" maxWidth="Infinity" prefHeight="220" />
+                                <Button fx:id="btnAddPassengerN" maxWidth="Infinity" text="Dodaj dodatno osebo" />
+                            </VBox>
+
+                            <!-- Akcije -->
+                            <VBox alignment="TOP_CENTER" maxWidth="Infinity" spacing="12" styleClass="card">
+                                <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
+
+                                <Button fx:id="btnConfirmNarrow" maxWidth="Infinity" style="-fx-font-weight: bold;" text="POTRDI REZERVACIJO" />
+                                <Label maxWidth="Infinity" text="Podatki o plačilu bodo zahtevani v naslednjem koraku." wrapText="true" />
+                                <Button fx:id="btnSimplifyN" maxWidth="Infinity" text="Poenostavi podatke" />
+                                <Button fx:id="btnClearN" maxWidth="Infinity" text="Počisti obrazec" />
+                            </VBox>
+
                         </VBox>
-
-                        <!-- Nastanitev -->
-                        <VBox maxWidth="Infinity" spacing="12" styleClass="card">
-                            <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
-
-                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Nastanitev" />
-
-                            <TilePane hgap="10" maxWidth="Infinity" prefColumns="2" vgap="10">
-                                <children>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Soba">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/room.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Apartma">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/apartment.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Mobilna hiška">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/mobile-home.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Hiša">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/home.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Glamping šotor">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/camping.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                </children>
-                            </TilePane>
-
-                            <Separator />
-
-                            <Label style="-fx-font-weight: bold;" text="Število oseb (primer)" />
-
-                            <GridPane hgap="10" maxWidth="Infinity" vgap="8">
-                                <columnConstraints>
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                </columnConstraints>
-
-                                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                                    <Label text="Odrasli" />
-                                    <Spinner maxWidth="Infinity" />
-                                </VBox>
-                                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                                    <Label text="Mladostniki (&lt;18)" />
-                                    <Spinner maxWidth="Infinity" />
-                                </VBox>
-                                <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                                    <Label text="Otroci (&lt;7)" />
-                                    <Spinner maxWidth="Infinity" />
-                                </VBox>
-
-                                <rowConstraints>
-                                    <RowConstraints />
-                                </rowConstraints>
-                            </GridPane>
-                        </VBox>
-
-                        <!-- Prevoz -->
-                        <VBox maxWidth="Infinity" spacing="12" styleClass="card">
-                            <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
-
-                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Prevoz" />
-                            <TilePane hgap="10" maxWidth="Infinity" prefColumns="2" vgap="10">
-                                <children>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Letalo">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/airplane-mode.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Train">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/train.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Avtobus">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/bus.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Kolo">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/bike.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                    <ToggleButton contentDisplay="TOP" prefHeight="90.0" prefWidth="100.0" styleClass="nastanitev-btn" text="Lasten prevoz">
-                                        <graphic>
-                                            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
-                                                <image>
-                                                    <Image url="@icons/car.png" />
-                                                </image>
-                                            </ImageView>
-                                        </graphic>
-                                    </ToggleButton>
-                                </children>
-                            </TilePane>
-                        </VBox>
-
-                        <!-- Naročnik -->
-                        <VBox maxWidth="Infinity" spacing="12" styleClass="card">
-                            <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
-
-                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Podatki o Naročniku" />
-                            <GridPane hgap="10" maxWidth="Infinity" vgap="10">
-                                <columnConstraints>
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
-                                </columnConstraints>
-
-                                <TextField maxWidth="Infinity" promptText="Ime" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                <TextField maxWidth="Infinity" promptText="Priimek" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                <TextField maxWidth="Infinity" promptText="Mesto" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-
-                                <TextField maxWidth="Infinity" promptText="Poštna št." GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                <TextField maxWidth="Infinity" promptText="Ulica" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                <TextField maxWidth="Infinity" promptText="Hišna št." GridPane.columnIndex="2" GridPane.rowIndex="1" />
-
-                                <ComboBox maxWidth="Infinity" promptText="Država" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                <DatePicker maxWidth="Infinity" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2" />
-
-                                <rowConstraints>
-                                    <RowConstraints />
-                                    <RowConstraints />
-                                    <RowConstraints />
-                                </rowConstraints>
-                            </GridPane>
-                        </VBox>
-
-                        <!-- Potniki -->
-                        <VBox maxWidth="Infinity" spacing="12" styleClass="card">
-                            <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
-
-                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Podatki o Potnikih (Vsi)" />
-                            <ListView maxWidth="Infinity" prefHeight="220" />
-                            <Button maxWidth="Infinity" text="Dodaj dodatno osebo" />
-                        </VBox>
-
-                        <!-- Akcije -->
-                        <VBox alignment="TOP_CENTER" maxWidth="Infinity" spacing="12" styleClass="card">
-                            <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
-
-                            <Button maxWidth="Infinity" style="-fx-font-weight: bold;" text="POTRDI REZERVACIJO" />
-                            <Label maxWidth="Infinity" text="Podatki o plačilu bodo zahtevani v naslednjem koraku." wrapText="true" />
-                            <Button maxWidth="Infinity" text="Poenostavi podatke" />
-                            <Button maxWidth="Infinity" text="Počisti obrazec" />
-                        </VBox>
-
-                    </VBox>
-                </content>
-            </ScrollPane>
+                    </content>
+                </ScrollPane>
 
         </StackPane>
 
-            <StackPane fx:id="paymentOverlay"
-                       visible="false" managed="false"
-                       pickOnBounds="true"
-                       style="-fx-background-color: rgba(0,0,0,0.35);">
+            <StackPane fx:id="paymentOverlay" managed="false" pickOnBounds="true" style="-fx-background-color: rgba(0,0,0,0.35);" visible="false">
 
-                <VBox fx:id="paymentContainer"
-                      styleClass="card"
-                      spacing="12"
-                      maxWidth="900.0" prefWidth="900.0"
-                      maxHeight="650.0" />
+                <VBox fx:id="paymentContainer" maxHeight="650.0" maxWidth="900.0" prefWidth="900.0" spacing="12" styleClass="card" />
             </StackPane>
 
         </StackPane>
@@ -757,7 +758,7 @@
             <padding>
                 <Insets bottom="8" left="16" right="16" top="8" />
             </padding>
-            <Label text="Statusna vrstica: Pripravljen" />
+            <Label fx:id="lblStatus" text="Statusna vrstica: Pripravljen" />
         </HBox>
     </bottom>
 

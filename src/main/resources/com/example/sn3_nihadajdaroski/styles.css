@@ -230,3 +230,15 @@
 .button.primary:pressed {
     -fx-background-color: rgba(47, 111, 237, 0.36);
 }
+
+/* invalid input highlight */
+.invalid {
+    -fx-border-color: #d93025;
+    -fx-border-width: 1.6;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.invalid:focused {
+    -fx-effect: dropshadow(gaussian, rgba(217,48,37,0.35), 10, 0.25, 0, 0);
+}

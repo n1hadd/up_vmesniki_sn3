@@ -16,8 +16,8 @@
 <?import javafx.scene.layout.VBox?>
 
 <?import javafx.scene.control.ScrollPane?>
-<StackPane fx:id="responsiveRoot" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
-<!--           fx:controller="com.example.sn3_nihadajdaroski.PaymentController">-->
+<StackPane fx:id="responsiveRoot" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.sn3_nihadajdaroski.PaymentController">
 
     <!-- ========== WIDE ========== -->
     <GridPane fx:id="gridWide" hgap="16" vgap="16" visible="true" managed="true" maxWidth="Infinity" maxHeight="Infinity">
